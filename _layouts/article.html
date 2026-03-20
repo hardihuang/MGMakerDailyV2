@@ -1,0 +1,56 @@
+---
+layout: default
+---
+{% assign category_color = "text-muted" %}
+{% if page.category == "机器人" %}{% assign category_color = "text-robot" %}
+{% elsif page.category == "AI" %}{% assign category_color = "text-ai" %}
+{% elsif page.category == "航天" %}{% assign category_color = "text-space" %}
+{% elsif page.category == "智能硬件" %}{% assign category_color = "text-hardware" %}
+{% elsif page.category == "OpenClaw" %}{% assign category_color = "text-openclaw" %}
+{% endif %}
+
+<nav class="border-b-2 border-ink sticky top-0 bg-paper z-50">
+    <div class="w-full px-6 py-4">
+        <a href="{{ '/' | relative_url }}" class="nav-pill">← 返回首页</a>
+    </div>
+</nav>
+
+<main class="max-w-3xl mx-auto px-6 py-10">
+    <!-- Article Header -->
+    <div class="mb-8">
+        <span class="category-pill {{ category_color }}">{{ page.category_icon }} {{ page.category }}</span>
+        <div class="font-mono text-sm text-muted mt-3 mb-2">{{ page.date | date: "%Y-%m-%d" }}</div>
+        <div class="font-mono text-sm text-muted mb-4">文章整理：@MG豆豆</div>
+        <h1 class="font-display font-bold text-3xl leading-tight mb-4">{{ page.title }}</h1>
+        <p class="text-muted text-lg leading-relaxed">{{ page.summary }}</p>
+    </div>
+
+    {% if page.video_bvid %}
+    <!-- Video Embed -->
+    <div class="mb-8">
+        <div class="hand-drawn bg-white p-2">
+            <iframe
+                src="https://player.bilibili.com/player.html?bvid={{ page.video_bvid }}&page=1&high_quality=1&danmaku=0&autoplay=0"
+                width="100%"
+                height="400"
+                frameborder="0"
+                allowfullscreen
+                style="border-radius: 4px; display: block;">
+            </iframe>
+        </div>
+        <p class="text-sm text-muted mt-3 text-center">
+            📺 视频：<a href="{{ page.video_url }}" target="_blank" class="external-link">{{ page.video_title }} - 哔哩哔哩</a>
+        </p>
+    </div>
+    {% endif %}
+
+    <!-- Article Body -->
+    <article class="article-content">
+        {{ content }}
+    </article>
+
+    <!-- Back to Home -->
+    <div class="mt-12 pt-8 border-t-2 border-ink/20">
+        <a href="{{ '/' | relative_url }}" class="back-link">← 返回首页，查看更多科技新闻</a>
+    </div>
+</main>

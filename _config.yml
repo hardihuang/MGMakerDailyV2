@@ -1,0 +1,22 @@
+title: MG Maker Daily
+description: 给小小创客的科技新闻 · 每天3分钟
+url: "http://mgdaily.mgspace.net"
+baseurl: ""
+
+permalink: /:title.html
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - CRON-WORKFLOW.md
+  - worklog-*.md
+  - publish-article.sh
+  - cron-morning-news.sh
+  - cron-morning-task.sh
+  - openclaw-cron-config.yaml
+  - .learnings

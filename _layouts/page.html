@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<nav class="border-b-2 border-ink sticky top-0 bg-paper z-50">
+    <div class="w-full px-6 py-4">
+        <div class="nav-scroll">
+            <a href="{{ '/' | relative_url }}" class="nav-pill">← 返回首页</a>
+            <span class="nav-pill active">{{ page.nav_icon }} {{ page.nav_title }}</span>
+        </div>
+    </div>
+</nav>
+
+<main class="max-w-3xl mx-auto px-6 py-10">
+    {{ content }}
+
+    <!-- Back to Home -->
+    <div class="mt-12 pt-8 border-t-2 border-ink/20 text-center">
+        <a href="{{ '/' | relative_url }}" class="back-link">
+            ← 返回首页，{{ page.back_text | default: "浏览更多科技新闻" }}
+        </a>
+    </div>
+</main>
